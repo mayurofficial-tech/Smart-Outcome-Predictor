@@ -320,7 +320,7 @@ def build_specs(schema_dict):
             if whole and span >= 5:
                 step = 1.0
             else:
-                step = 10 ** math.floor(math.log10(span / 100)) if span > 0 else 0.1
+                step = 10.0 ** math.floor(math.log10(span / 100)) if span > 0 else 0.1
             specs[feature] = {"kind": "numeric", "lo": lo, "hi": hi, "default": default, "step": step}
         else:
             choices = [str(c) for c in cfg.get("choices", [])]
@@ -491,10 +491,10 @@ def render_group(features, use_boxes):
             hint = f"Allowed range: {spec['lo']:g} to {spec['hi']:g}"
             if use_boxes:
                 col.number_input(pretty(f), min_value=spec["lo"], max_value=spec["hi"],
-                                 step=spec["step"], key=key_of(f), format="%g", help=hint)
+                                 step=float(spec["step"]), key=key_of(f), format="%g", help=hint)
             else:
                 col.slider(pretty(f), min_value=spec["lo"], max_value=spec["hi"],
-                           step=spec["step"], key=key_of(f), format="%g", help=hint)
+                           step=float(spec["step"]), key=key_of(f), format="%g", help=hint)
         else:
             col.selectbox(pretty(f), options=spec["choices"], key=key_of(f))
 
